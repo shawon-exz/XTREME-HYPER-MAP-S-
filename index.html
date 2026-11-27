@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>XH-ESPORTS · Tactical Strategy</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========== GLOBAL RESET & VARIABLES ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-slate: #F4F6F9;
+      --dark-accent: #12121A;
+      --purple-500: #7C3AED;
+      --purple-600: #9333EA;
+      --blue-action: #1D9BF0;
+      --amber: #F59E0B;
+      --cyan: #06B6D4;
+      --red: #EF4444;
+      --green: #22C55E;
+      --font-heading: 'Orbitron', sans-serif;
+      --font-body: 'Rajdhani', sans-serif;
+      --font-ui: 'Inter', sans-serif;
+      --shadow-card: 0 8px 20px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.02);
+      --shadow-glow: 0 0 20px rgba(124,58,237,0.3);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+    html, body {
+      height: 100%;
+      font-family: var(--font-body);
+      background: #1a1a2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    /* Desktop device frame */
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      max-height: 932px;
+      background: var(--bg-slate);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+      border-radius: 0;
+    }
+    @media (min-width: 500px) {
+      .app-container {
+        border-radius: 36px;
+        border: 6px solid #2a2a3a;
+        height: 90vh;
+        max-height: 880px;
+        box-shadow: 0 0 80px rgba(124,58,237,0.35), 0 0 40px rgba(0,0,0,0.7);
+      }
+    }
+    /* ========== SCREEN CONTAINER ========== */
+    .screen-container {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 70px;
+      background: var(--bg-slate);
+    }
+    .screen-container::-webkit-scrollbar { display: none; }
+    /* ========== BOTTOM NAV ========== */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      background: var(--dark-accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 6px 4px 10px;
+      border-top: 1px solid rgba(124,58,237,0.25);
+      z-index: 100;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      flex: 1;
+      height: 100%;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      color: #8a8a9a;
+      font-family: var(--font-ui);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      padding: 4px 0;
+      position: relative;
+    }
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      transition: all 0.2s ease;
+    }
+    .nav-item.active {
+      color: #c084fc;
+    }
+    .nav-item.active svg {
+      stroke: #c084fc;
+      filter: drop-shadow(0 0 6px rgba(192,132,252,0.6));
+    }
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      width: 20px;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--purple-500), var(--purple-600));
+      box-shadow: 0 0 8px rgba(147,51,234,0.8);
+    }
+    /* ========== COMMON UI ========== */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px 8px;
+      background: transparent;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #2a1b4e, #12121A);
+      border-radius: 10px;
+      border: 1.5px solid var(--purple-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(124,58,237,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .logo-icon span {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 14px;
+      color: #fff;
+      letter-spacing: -1px;
+      text-shadow: 0 0 8px var(--purple-500), 0 0 16px var(--purple-600);
+      z-index: 1;
+    }
+    .logo-icon::before {
+      content: '';
+      position: absolute;
+      width: 120%;
+      height: 2px;
+      background: var(--purple-500);
+      transform: rotate(45deg);
+      opacity: 0.7;
+      filter: blur(1px);
+    }
+    .header-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--dark-accent);
+      letter-spacing: 0.5px;
+    }
+    .header-title span { color: var(--purple-500); }
+    .header-icons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-card);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--dark-accent);
+      fill: none;
+      stroke-width: 2;
+    }
+    .section-padding { padding: 0 16px; }
+    .btn-primary {
+      border: none;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:active { transform: scale(0.96); }
+    .btn-blue { background: var(--blue-action); color: white; }
+    .btn-amber { background: var(--amber); color: #1a1a2e; }
+    .btn-cyan { background: var(--cyan); color: #fff; }
+    .btn-purple { background: var(--purple-600); color: #fff; }
+    /* ========== MAPS TAB ========== */
+    .map-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      margin: 12px 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+    .map-card:active { transform: scale(0.99); }
+    .map-thumb {
+      height: 140px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px;
+    }
+    .map-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18,18,26,0.05) 0%, rgba(18,18,26,0.55) 100%);
+    }
+    .map-thumb-label {
+      position: relative;
+      z-index: 1;
+      color: white;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 1.5px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    }
+    .map-thumb-sub {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 1;
+      background: rgba(18,18,26,0.65);
+      backdrop-filter: blur(4px);
+      color: #d1d5db;
+      font-family: var(--font-ui);
+      font-size: 9px;
+      padding: 4px 8px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .map-actions {
+      display: flex;
+      gap: 10px;
+      padding: 12px;
+    }
+    .map-actions .btn-primary {
+      flex: 1;
+      font-size: 12px;
+      padding: 11px 8px;
+    }
+    .map-actions .btn-primary svg { width: 16px; height: 16px; }
+    /* ========== DROP POINTS LIST ========== */
+    .sub-screen {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-slate);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+      will-change: transform;
+    }
+    .sub-screen.open { transform: translateX(0); }
+    .sub-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--bg-white);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      flex-shrink: 0;
+    }
+    .back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .back-btn svg { width: 20px; height: 20px; stroke: var(--dark-accent); fill: none; stroke-width: 2.2; }
+    .sub-header h2 {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark-accent);
+      line-height: 1.2;
+      flex: 1;
+    }
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--bg-slate);
+      flex-shrink: 0;
+    }
+    .search-bar input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: var(--bg-white);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--dark-accent);
+      outline: none;
+      transition: border 0.2s;
+    }
+    .search-bar input:focus { border-color: var(--cyan); }
+    .search-btn {
+      width: 44px;
+      border-radius: 12px;
+      background: var(--cyan);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+      flex-shrink: 0;
+    }
+    .search-btn svg { width: 18px; height: 18px; stroke: white; fill: none; stroke-width: 2.5; }
+    .location-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 16px 20px;
+      scrollbar-width: none;
+    }
+    .location-list::-webkit-scrollbar { display: none; }
+    .location-item {
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.02);
+    }
+    .location-name {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--dark-accent);
+    }
+    .location-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .drone-btn {
+      background: var(--amber);
+      color: #1a1a2e;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 10px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(245,158,11,0.3);
+      transition: transform 0.15s;
+    }
+    .drone-btn:active { transform: scale(0.94); }
+    .drone-btn svg { width: 12px; height: 12px; fill: #1a1a2e; stroke: none; }
+    .more-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-slate);
+      border: none;
+      font-size: 18px;
+      color: #64748b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      padding-bottom: 6px;
+    }
+    /* ========== DRAWING BOARD ========== */
+    .drawing-board {
+      position: absolute;
+      inset: 0;
+      background: #1a1a2e;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+    }
+    .drawing-board.open { transform: translateX(0); }
+    .db-topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--dark-accent);
+      color: white;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(124,58,237,0.3);
+    }
+    .db-topbar .back-btn { background: rgba(255,255,255,0.1); }
+    .db-topbar .back-btn svg { stroke: white; }
+    .db-title {
+      flex: 1;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .db-zoom {
+      display: flex;
+      gap: 4px;
+    }
+    .db-zoom button {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: var(--font-ui);
+    }
+    .db-zoom button:active { background: rgba(124,58,237,0.4); }
+    .canvas-wrapper {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: #2a2a3a;
+      touch-action: none;
+    }
+    #tacticalCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .map-overlay-toggles {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 10;
+    }
+    .overlay-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(18,18,26,0.8);
+      backdrop-filter: blur(6px);
+      padding: 5px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.12);
+      font-family: var(--font-ui);
+      font-size: 9px;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .overlay-toggle.active {
+      border-color: var(--cyan);
+      box-shadow: 0 0 10px rgba(6,182,212,0.5);
+      color: #fff;
+    }
+    .overlay-toggle input { display: none; }
+    .toggle-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #475569;
+      transition: all 0.2s;
+    }
+    .overlay-toggle.active .toggle-dot {
+      background: var(--cyan);
+      box-shadow: 0 0 6px var(--cyan);
+    }
+    .db-toolbar {
+      background: var(--dark-accent);
+      padding: 8px 10px 12px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 1px solid rgba(124,58,237,0.3);
+    }
+    .tool-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .tool-row::-webkit-scrollbar { display: none; }
+    .tool-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      flex-shrink: 0;
+      color: #cbd5e1;
+    }
+    .tool-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .tool-btn.active {
+      background: rgba(124,58,237,0.35);
+      border-color: var(--purple-500);
+      color: #c084fc;
+      box-shadow: 0 0 12px rgba(124,58,237,0.4);
+    }
+    .tool-btn:active { transform: scale(0.92); }
+    .tool-btn.danger { color: #f87171; }
+    .tool-btn.save { color: #34d399; }
+    .divider-vert {
+      width: 1px;
+      height: 24px;
+      background: rgba(255,255,255,0.12);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+    .color-swatches {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .color-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    .color-swatch.active {
+      border-color: white;
+      box-shadow: 0 0 10px currentColor;
+      transform: scale(1.1);
+    }
+    .stroke-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .stroke-control button {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stroke-label {
+      font-family: var(--font-ui);
+      font-size: 10px;
+      color: #94a3b8;
+      min-width: 48px;
+      text-align: center;
+      font-weight: 500;
+    }
+    /* ========== COACH & META ========== */
+    .coach-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px 8px;
+    }
+    .greeting {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-500), var(--purple-600));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: white;
+      font-size: 16px;
+      box-shadow: 0 0 15px rgba(124,58,237,0.4);
+    }
+    .greeting-text h3 {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .greeting-text p {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark-accent);
+    }
+    .ai-banner {
+      margin: 8px 16px 16px;
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      background: linear-gradient(135deg, #1a0e2e 0%, #2a1b4e 50%, #12121A 100%);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(124,58,237,0.4);
+      box-shadow: 0 8px 30px rgba(124,58,237,0.25);
+    }
+    .ai-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(147,51,234,0.4), transparent 70%);
+      border-radius: 50%;
+    }
+    .ai-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      left: -20px;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(6,182,212,0.2), transparent 70%);
+      border-radius: 50%;
+    }
+    .ai-banner-content { position: relative; z-index: 1; }
+    .ai-banner-tag {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 9px;
+      font-weight: 700;
+      color: #c084fc;
+      background: rgba(124,58,237,0.2);
+      border: 1px solid rgba(124,58,237,0.4);
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .ai-banner h2 {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 800;
+      color: white;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+    .ai-banner p {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: #a1a1b5;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .ai-tip-btn {
+      background: linear-gradient(90deg, var(--purple-600), var(--purple-500));
+      border: none;
+      color: white;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 11px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 16px rgba(147,51,234,0.4);
+      transition: transform 0.15s;
+      letter-spacing: 0.3px;
+    }
+    .ai-tip-btn:active { transform: scale(0.96); }
+    .ai-tip-btn svg { width: 14px; height: 14px; stroke: white; fill: none; stroke-width: 2; }
+    .ai-tip-display {
+      margin-top: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(124,58,237,0.25);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: #d1d5db;
+      line-height: 1.5;
+      min-height: 44px;
+      display: none;
+    }
+    .ai-tip-display.show { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark-accent);
+      margin: 0 16px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.3px;
+    }
+    .skill-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      margin: 0 16px 10px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+    .skill-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .skill-card-title {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--dark-accent);
+    }
+    .skill-badge {
+      font-family: var(--font-ui);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    .badge-duo { background: rgba(6,182,212,0.15); color: var(--cyan); }
+    .badge-squad { background: rgba(124,58,237,0.15); color: var(--purple-500); }
+    .skill-slots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .skill-slot {
+      flex: 1;
+      min-width: 70px;
+      background: var(--bg-slate);
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .skill-slot.active-slot {
+      border-color: var(--purple-500);
+      background: rgba(124,58,237,0.06);
+    }
+    .skill-slot .slot-label {
+      font-family: var(--font-ui);
+      font-size: 8px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+    .skill-slot .slot-name {
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--dark-accent);
+      line-height: 1.2;
+    }
+    .tips-btn {
+      margin-top: 10px;
+      width: 100%;
+      background: transparent;
+      border: 1px dashed rgba(124,58,237,0.4);
+      color: var(--purple-500);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 11px;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .tips-btn:active { background: rgba(124,58,237,0.08); }
+    .gun-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      margin: 0 16px 10px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+    .gun-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1a0e2e, #2a1b4e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-heading);
+      font-size: 10px;
+      font-weight: 800;
+      color: #c084fc;
+      border: 1px solid rgba(124,58,237,0.3);
+    }
+    .gun-info { flex: 1; }
+    .gun-name {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--dark-accent);
+      margin-bottom: 2px;
+    }
+    .gun-stats {
+      font-family: var(--font-ui);
+      font-size: 10px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+    .gun-tag {
+      font-family: var(--font-ui);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: rgba(245,158,11,0.15);
+      color: var(--amber);
+      white-space: nowrap;
+    }
+    /* ========== MATERIALS TAB ========== */
+    .segmented-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 8px 16px 12px;
+    }
+    .seg-tab {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-white);
+      border: 1px solid rgba(0,0,0,0.06);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 13px;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .seg-tab.active {
+      background: var(--purple-500);
+      color: white;
+      border-color: var(--purple-500);
+      box-shadow: 0 4px 16px rgba(124,58,237,0.35);
+    }
+    .material-item {
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      margin: 0 16px 10px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      border: 1px solid rgba(0,0,0,0.03);
+      transition: transform 0.15s;
+    }
+    .material-item:active { transform: scale(0.99); }
+    .material-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(6,182,212,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--cyan);
+    }
+    .material-icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .material-info { flex: 1; }
+    .material-title {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--dark-accent);
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+    .material-meta {
+      font-family: var(--font-ui);
+      font-size: 10px;
+      color: #94a3b8;
+    }
+    .material-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .material-action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      transition: all 0.15s;
+    }
+    .material-action-btn:active { transform: scale(0.9); }
+    .material-action-btn.liked { color: var(--red); }
+    .material-action-btn.bookmarked { color: var(--purple-500); }
+    .material-action-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .material-action-btn.liked svg { fill: var(--red); stroke: var(--red); }
+    .material-action-btn.bookmarked svg { fill: var(--purple-500); stroke: var(--purple-500); }
+    /* ========== SQUAD HUB ========== */
+    .squad-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 8px 16px 12px;
+    }
+    .squad-tab {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-white);
+      border: 1px solid rgba(0,0,0,0.06);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 12px;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .squad-tab.active {
+      background: var(--purple-500);
+      color: white;
+      border-color: var(--purple-500);
+      box-shadow: 0 4px 16px rgba(124,58,237,0.35);
+    }
+    .chat-board {
+      padding: 0 16px 20px;
+    }
+    .chat-message {
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+    .chat-message-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .chat-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-500), var(--cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 10px;
+      font-weight: 700;
+      color: white;
+    }
+    .chat-user {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 11px;
+      color: var(--dark-accent);
+    }
+    .chat-time {
+      font-family: var(--font-ui);
+      font-size: 9px;
+      color: #94a3b8;
+      margin-left: auto;
+    }
+    .chat-text {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.45;
+    }
+    .team-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      margin: 0 16px 10px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(0,0,0,0.03);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .team-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1a0e2e, #2a1b4e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 800;
+      color: #c084fc;
+      flex-shrink: 0;
+      border: 1px solid rgba(124,58,237,0.3);
+    }
+    .team-info { flex: 1; }
+    .team-name {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--dark-accent);
+      margin-bottom: 3px;
+    }
+    .team-roles {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .role-badge {
+      font-family: var(--font-ui);
+      font-size: 8px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .role-igl { background: rgba(239,68,68,0.15); color: var(--red); }
+    .role-rusher { background: rgba(245,158,11,0.15); color: var(--amber); }
+    .role-sniper { background: rgba(6,182,212,0.15); color: var(--cyan); }
+    .role-support { background: rgba(34,197,94,0.15); color: var(--green); }
+    .send-request-btn {
+      background: var(--purple-500);
+      color: white;
+      border: none;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.15s;
+    }
+    .send-request-btn:active { transform: scale(0.94); }
+    /* ========== VIP / PLANS ========== */
+    .plans-container {
+      padding: 12px 16px 20px;
+      display: flex;
+      gap: 10px;
+    }
+    .plan-card {
+      flex: 1;
+      border-radius: var(--radius-lg);
+      padding: 16px 12px;
+      background: var(--bg-white);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+    }
+    .plan-standard {
+      border-color: var(--cyan);
+      box-shadow: 0 8px 24px rgba(6,182,212,0.15);
+    }
+    .plan-pro {
+      border-color: var(--purple-600);
+      box-shadow: 0 8px 24px rgba(147,51,234,0.2);
+      background: linear-gradient(180deg, #FFFFFF 0%, #faf5ff 100%);
+    }
+    .plan-badge {
+      font-family: var(--font-ui);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      align-self: flex-start;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .plan-standard .plan-badge {
+      background: rgba(6,182,212,0.12);
+      color: var(--cyan);
+    }
+    .plan-pro .plan-badge {
+      background: rgba(147,51,234,0.12);
+      color: var(--purple-600);
+    }
+    .plan-name {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--dark-accent);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+    .plan-features {
+      list-style: none;
+      flex: 1;
+      margin-bottom: 14px;
+    }
+    .plan-features li {
+      font-family: var(--font-ui);
+      font-size: 9.5px;
+      color: #475569;
+      padding: 3px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      line-height: 1.35;
+    }
+    .plan-features li::before {
+      content: '✓';
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+    .plan-pro .plan-features li::before { color: var(--purple-500); }
+    .plan-btn {
+      width: 100%;
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: none;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 10px;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: transform 0.15s;
+      margin-top: auto;
+    }
+    .plan-btn:active { transform: scale(0.96); }
+    .plan-standard .plan-btn {
+      background: var(--cyan);
+      color: white;
+      box-shadow: 0 4px 12px rgba(6,182,212,0.35);
+    }
+    .plan-pro .plan-btn {
+      background: linear-gradient(90deg, var(--purple-600), var(--purple-500));
+      color: white;
+      box-shadow: 0 4px 16px rgba(147,51,234,0.4);
+    }
+    /* ========== MODAL ========== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-content {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      max-width: 380px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      transform: scale(0.95);
+      transition: transform 0.25s;
+    }
+    .modal-overlay.show .modal-content { transform: scale(1); }
+    .modal-content h3 {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      color: var(--dark-accent);
+      margin-bottom: 12px;
+    }
+    .modal-content p {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    .modal-close-btn {
+      margin-top: 16px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--dark-accent);
+      color: white;
+      border: none;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    /* Toast */
+    .toast {
+      position: absolute;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--dark-accent);
+      color: white;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 30px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s;
+      z-index: 1000;
+      white-space: nowrap;
+      border: 1px solid rgba(124,58,237,0.4);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    /* Utilities */
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="app-container" id="appContainer">
+  <!-- ============================================ -->
+  <!-- SCREEN CONTAINER (scrollable content area)   -->
+  <!-- ============================================ -->
+  <div class="screen-container" id="screenContainer">
+    <!-- ===== MAPS TAB (default active) ===== -->
+    <div id="tab-maps" class="tab-content">
+      <div class="top-header">
+        <div class="logo-area">
+          <div class="logo-icon"><span>XH</span></div>
+          <div class="header-title">XH-ESPORTS <span>Maps</span></div>
+        </div>
+        <div class="header-icons">
+          <button class="icon-btn" id="searchIconBtn" aria-label="Search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <button class="icon-btn" id="notifIconBtn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Map Cards -->
+      <div class="map-card" data-map="Bermuda">
+        <div class="map-thumb" style="background-image: linear-gradient(135deg, #1a3a2a, #2a4a3a, #1a2a1a);">
+          <div class="map-thumb-sub">2026 EDITION</div>
+          <div class="map-thumb-label">BERMUDA</div>
+        </div>
+        <div class="map-actions">
+          <button class="btn-primary btn-blue full-map-btn" data-map="Bermuda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            Full Map
+          </button>
+          <button class="btn-primary btn-amber drop-points-btn" data-map="Bermuda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Drop Points
+          </button>
+        </div>
+      </div>
+
+      <div class="map-card" data-map="Solara">
+        <div class="map-thumb" style="background-image: linear-gradient(135deg, #3a2a1a, #4a3a2a, #2a1a0a);">
+          <div class="map-thumb-sub">2026 EDITION</div>
+          <div class="map-thumb-label">SOLARA</div>
+        </div>
+        <div class="map-actions">
+          <button class="btn-primary btn-blue full-map-btn" data-map="Solara">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            Full Map
+          </button>
+          <button class="btn-primary btn-amber drop-points-btn" data-map="Solara">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Drop Points
+          </button>
+        </div>
+      </div>
+
+      <div class="map-card" data-map="Kalahari">
+        <div class="map-thumb" style="background-image: linear-gradient(135deg, #4a3a1a, #5a4a2a, #3a2a0a);">
+          <div class="map-thumb-sub">2026 EDITION</div>
+          <div class="map-thumb-label">KALAHARI</div>
+        </div>
+        <div class="map-actions">
+          <button class="btn-primary btn-blue full-map-btn" data-map="Kalahari">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            Full Map
+          </button>
+          <button class="btn-primary btn-amber drop-points-btn" data-map="Kalahari">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Drop Points
+          </button>
+        </div>
+      </div>
+
+      <div class="map-card" data-map="Nexterra">
+        <div class="map-thumb" style="background-image: linear-gradient(135deg, #1a1a3a, #2a2a4a, #0a0a2a);">
+          <div class="map-thumb-sub">2026 EDITION</div>
+          <div class="map-thumb-label">NEXTERRA</div>
+        </div>
+        <div class="map-actions">
+          <button class="btn-primary btn-blue full-map-btn" data-map="Nexterra">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            Full Map
+          </button>
+          <button class="btn-primary btn-amber drop-points-btn" data-map="Nexterra">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Drop Points
+          </button>
+        </div>
+      </div>
+
+      <div class="map-card" data-map="Purgatory">
+        <div class="map-thumb" style="background-image: linear-gradient(135deg, #2a1a2a, #3a2a3a, #1a0a1a);">
+          <div class="map-thumb-sub">2026 EDITION</div>
+          <div class="map-thumb-label">PURGATORY</div>
+        </div>
+        <div class="map-actions">
+          <button class="btn-primary btn-blue full-map-btn" data-map="Purgatory">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            Full Map
+          </button>
+          <button class="btn-primary btn-amber drop-points-btn" data-map="Purgatory">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Drop Points
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== COACH & META TAB ===== -->
+    <div id="tab-coach" class="tab-content hidden">
+      <div class="coach-header">
+        <div class="greeting">
+          <div class="avatar">XH</div>
+          <div class="greeting-text">
+            <h3>Welcome back</h3>
+            <p>HELLO, PLAYER</p>
+          </div>
+        </div>
+        <button class="icon-btn" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+
+      <!-- AI Coach Banner -->
+      <div class="ai-banner">
+        <div class="ai-banner-content">
+          <div class="ai-banner-tag">⚡ AI POWERED</div>
+          <h2>XH AI COACH</h2>
+          <p>Your Smart Strategy Partner — get instant tactical tips for any situation.</p>
+          <button class="ai-tip-btn" id="generateTipBtn">
+            <svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Generate Tactic Tip
+          </button>
+          <div class="ai-tip-display" id="aiTipDisplay"></div>
+        </div>
+      </div>
+
+      <!-- Skill Meta -->
+      <div class="section-title">🔥 Skill Meta Combos</div>
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-card-title">Duo Combo: Aggressive Rush</div>
+          <div class="skill-badge badge-duo">DUO</div>
+        </div>
+        <div class="skill-slots">
+          <div class="skill-slot active-slot">
+            <div class="slot-label">Active</div>
+            <div class="slot-name">Alok (Drop the Beat)</div>
+          </div>
+          <div class="skill-slot">
+            <div class="slot-label">Passive 1</div>
+            <div class="slot-name">Kelly (Dash)</div>
+          </div>
+          <div class="skill-slot">
+            <div class="slot-label">Passive 2</div>
+            <div class="slot-name">Jota (Sustenance)</div>
+          </div>
+          <div class="skill-slot">
+            <div class="slot-label">Passive 3</div>
+            <div class="slot-name">Moco (Hacker's Eye)</div>
+          </div>
+        </div>
+        <button class="tips-btn" data-tip="Duo Rush: Use Alok's aura to heal during the push. Kelly's dash closes distance instantly. Jota keeps HP topped. Moco reveals enemies. Best for early aggression.">📖 Important Tips</button>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-card-title">Squad Combo: Zone Control</div>
+          <div class="skill-badge badge-squad">SQUAD</div>
+        </div>
+        <div class="skill-slots">
+          <div class="skill-slot active-slot">
+            <div class="slot-label">Active</div>
+            <div class="slot-name">Chrono (Time Turner)</div>
+          </div>
+          <div class="skill-slot">
+            <div class="slot-label">Passive 1</div>
+            <div class="slot-name">Wukong (Rebirth)</div>
+          </div>
+          <div class="skill-slot">
+            <div class="slot-label">Passive 2</div>
+            <div class="slot-name">Dimitri (Healing Heart)</div>
+          </div>
+          <div class="skill-slot">
+            <div class="slot-label">Passive 3</div>
+            <div class="slot-name">Skyler (Riptide Rhythm)</div>
+          </div>
+        </div>
+        <button class="tips-btn" data-tip="Zone Control: Chrono's shield blocks rotations. Wukong's rebirth gives second life. Dimitri heals the squad. Skyler breaks enemy gloo walls. Perfect for holding compounds.">📖 Important Tips</button>
+      </div>
+
+      <!-- Gun Meta -->
+      <div class="section-title" style="margin-top:18px;">🔫 New Gun Meta & Updates</div>
+      <div class="gun-card">
+        <div class="gun-icon">SCAR</div>
+        <div class="gun-info">
+          <div class="gun-name">SCAR-Blue (Tier 3)</div>
+          <div class="gun-stats">Damage: 58 · Rate: 72 · Range: 65 · Meta Pick</div>
+        </div>
+        <div class="gun-tag">TOP META</div>
+      </div>
+      <div class="gun-card">
+        <div class="gun-icon">MP40</div>
+        <div class="gun-info">
+          <div class="gun-name">MP40 (Nerfed)</div>
+          <div class="gun-stats">Damage: 48 · Rate: 95 · Range: 38 · Close Quarter</div>
+        </div>
+        <div class="gun-tag">PATCH 6.2</div>
+      </div>
+      <div class="gun-card">
+        <div class="gun-icon">M1014</div>
+        <div class="gun-info">
+          <div class="gun-name">M1014 (Buffed)</div>
+          <div class="gun-stats">Damage: 72 · Rate: 55 · Range: 40 · Rush Weapon</div>
+        </div>
+        <div class="gun-tag">NEW BUFF</div>
+      </div>
+    </div>
+
+    <!-- ===== MATERIALS TAB ===== -->
+    <div id="tab-materials" class="tab-content hidden">
+      <div class="top-header">
+        <div class="header-title" style="font-size:18px;">Tactical <span>Materials</span></div>
+        <div class="header-icons">
+          <button class="icon-btn" aria-label="Filter">
+            <svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="segmented-tabs">
+        <button class="seg-tab active" data-mat-type="pdfs">PDFs</button>
+        <button class="seg-tab" data-mat-type="images">Images</button>
+      </div>
+      <div id="materialList">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+    <!-- ===== SQUAD HUB TAB ===== -->
+    <div id="tab-squad" class="tab-content hidden">
+      <div class="top-header">
+        <div class="header-title" style="font-size:18px;">Squad <span>Hub</span></div>
+        <div class="header-icons">
+          <button class="icon-btn" aria-label="Add">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="squad-tabs">
+        <button class="squad-tab active" data-squad-tab="chat">Team Chat</button>
+        <button class="squad-tab" data-squad-tab="finder">Team Finder</button>
+      </div>
+
+      <!-- Chat board -->
+      <div id="squadChat" class="chat-board">
+        <div class="chat-message">
+          <div class="chat-message-header">
+            <div class="chat-avatar">XH</div>
+            <div class="chat-user">XH_IGL</div>
+            <div class="chat-time">2m ago</div>
+          </div>
+          <div class="chat-text">Rotation plan for Bermuda: Drop at Peak → rotate to Mars Electric → hold Observatory. Need someone to watch Bimasakti Strip.</div>
+        </div>
+        <div class="chat-message">
+          <div class="chat-message-header">
+            <div class="chat-avatar" style="background: linear-gradient(135deg, var(--amber), var(--red));">PR</div>
+            <div class="chat-user">ProRusher</div>
+            <div class="chat-time">5m ago</div>
+          </div>
+          <div class="chat-text">I'll take Bimasakti. Need a sniper on Clock Tower to cover the bridge.</div>
+        </div>
+        <div class="chat-message">
+          <div class="chat-message-header">
+            <div class="chat-avatar" style="background: linear-gradient(135deg, var(--cyan), var(--green));">SN</div>
+            <div class="chat-user">SniperKing</div>
+            <div class="chat-time">8m ago</div>
+          </div>
+          <div class="chat-text">On it. Will hold Clock Tower. Let's coordinate the final zone push at 2:30.</div>
+        </div>
+      </div>
+
+      <!-- Team finder -->
+      <div id="squadFinder" class="hidden">
+        <div class="team-card">
+          <div class="team-avatar">T1</div>
+          <div class="team-info">
+            <div class="team-name">Team Alpha</div>
+            <div class="team-roles">
+              <span class="role-badge role-igl">IGL</span>
+              <span class="role-badge role-rusher">Rusher</span>
+              <span class="role-badge role-sniper">Sniper</span>
+            </div>
+          </div>
+          <button class="send-request-btn" data-team="Team Alpha">Send Request</button>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">T2</div>
+          <div class="team-info">
+            <div class="team-name">Phantom Squad</div>
+            <div class="team-roles">
+              <span class="role-badge role-support">Support</span>
+              <span class="role-badge role-sniper">Sniper</span>
+            </div>
+          </div>
+          <button class="send-request-btn" data-team="Phantom Squad">Send Request</button>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">T3</div>
+          <div class="team-info">
+            <div class="team-name">Nexus Gaming</div>
+            <div class="team-roles">
+              <span class="role-badge role-igl">IGL</span>
+              <span class="role-badge role-rusher">Rusher</span>
+            </div>
+          </div>
+          <button class="send-request-btn" data-team="Nexus Gaming">Send Request</button>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">T4</div>
+          <div class="team-info">
+            <div class="team-name">Crimson Wolves</div>
+            <div class="team-roles">
+              <span class="role-badge role-support">Support</span>
+              <span class="role-badge role-igl">IGL</span>
+              <span class="role-badge role-sniper">Sniper</span>
+            </div>
+          </div>
+          <button class="send-request-btn" data-team="Crimson Wolves">Send Request</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== VIP / PLANS TAB ===== -->
+    <div id="tab-vip" class="tab-content hidden">
+      <div class="top-header">
+        <div class="header-title" style="font-size:18px;">Membership <span>Plans</span></div>
+        <div class="header-icons">
+          <button class="icon-btn" aria-label="Profile">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 12 0v2"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="plans-container">
+        <!-- Standard Plan -->
+        <div class="plan-card plan-standard">
+          <div class="plan-badge">STANDARD</div>
+          <div class="plan-name">ESPORTS PLAN</div>
+          <ul class="plan-features">
+            <li>Full HD Maps</li>
+            <li>Drop Point Drone Views</li>
+            <li>Rotation Drawing Tools</li>
+            <li>PDF Database</li>
+            <li>24/7 Support</li>
+          </ul>
+          <button class="plan-btn" data-plan="standard">GET ACCESS NOW</button>
+        </div>
+        <!-- Pro Plan -->
+        <div class="plan-card plan-pro">
+          <div class="plan-badge">PREMIUM</div>
+          <div class="plan-name">PRO ESPORTS</div>
+          <ul class="plan-features">
+            <li>All Standard Features</li>
+            <li>Team Discussion Tools</li>
+            <li>AI Coach Priority</li>
+            <li>New Skill & Gun Meta Guides</li>
+            <li>Exclusive Pro Badge</li>
+          </ul>
+          <button class="plan-btn" data-plan="pro">UPGRADE TO PRO</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- BOTTOM NAVIGATION                            -->
+  <!-- ============================================ -->
+  <nav class="bottom-nav" id="bottomNav">
+    <div class="nav-item active" data-tab="maps">
+      <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>MAPS</span>
+    </div>
+    <div class="nav-item" data-tab="coach">
+      <svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+      <span>COACH</span>
+    </div>
+    <div class="nav-item" data-tab="materials">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>MATERIALS</span>
+    </div>
+    <div class="nav-item" data-tab="squad">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>SQUAD</span>
+    </div>
+    <div class="nav-item" data-tab="vip">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>VIP</span>
+    </div>
+  </nav>
+
+  <!-- ============================================ -->
+  <!-- SUB-SCREEN: DROP POINTS LIST                  -->
+  <!-- ============================================ -->
+  <div class="sub-screen" id="dropPointsScreen">
+    <div class="sub-header">
+      <button class="back-btn" id="closeDropPoints">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <h2 id="dropPointsTitle">Drop Points</h2>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="locationSearchInput" placeholder="Search locations...">
+      <button class="search-btn" id="locationSearchBtn">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+    </div>
+    <div class="location-list" id="locationList">
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SUB-SCREEN: DRAWING BOARD                     -->
+  <!-- ============================================ -->
+  <div class="drawing-board" id="drawingBoard">
+    <div class="db-topbar">
+      <button class="back-btn" id="closeDrawingBoard">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="db-title" id="drawingBoardTitle">Tactical Board</div>
+      <div class="db-zoom">
+        <button id="zoomInBtn">+</button>
+        <button id="zoomOutBtn">−</button>
+        <button id="resetViewBtn" style="font-size:11px;">⟲</button>
+      </div>
+    </div>
+    <div class="canvas-wrapper" id="canvasWrapper">
+      <canvas id="tacticalCanvas"></canvas>
+      <!-- Overlay toggles -->
+      <div class="map-overlay-toggles" id="overlayToggles">
+        <label class="overlay-toggle active" data-overlay="coins">
+          <span class="toggle-dot"></span> Coins
+          <input type="checkbox" checked>
+        </label>
+        <label class="overlay-toggle" data-overlay="vending">
+          <span class="toggle-dot"></span> Vending
+          <input type="checkbox">
+        </label>
+        <label class="overlay-toggle" data-overlay="arsenal">
+          <span class="toggle-dot"></span> Arsenal
+          <input type="checkbox">
+        </label>
+        <label class="overlay-toggle" data-overlay="launchpad">
+          <span class="toggle-dot"></span> Launch Pad
+          <input type="checkbox">
+        </label>
+        <label class="overlay-toggle" data-overlay="zipline">
+          <span class="toggle-dot"></span> Zip Line
+          <input type="checkbox">
+        </label>
+      </div>
+    </div>
+    <div class="db-toolbar">
+      <!-- Row 1: Drawing tools -->
+      <div class="tool-row" id="toolRow">
+        <button class="tool-btn" id="undoBtn" title="Undo">
+          <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+        </button>
+        <button class="tool-btn" id="redoBtn" title="Redo">
+          <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/></svg>
+        </button>
+        <div class="divider-vert"></div>
+        <button class="tool-btn active" data-tool="pen" title="Freehand Pen">
+          <svg viewBox="0 0 24 24"><path d="m17 3 4 4-9.5 9.5a2 2 0 0 1-1.4.6H6v-4.1a2 2 0 0 1 .6-1.4L17 3z"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="arrow" title="Arrow">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="circle" title="Circle / Zone">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="rect" title="Rectangle / Box">
+          <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="player" title="Player Marker">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="eraser" title="Eraser">
+          <svg viewBox="0 0 24 24"><path d="m7 21-4.3-4.3a1.5 1.5 0 0 1 0-2.1L14 3.3a1.5 1.5 0 0 1 2.1 0l4.3 4.3a1.5 1.5 0 0 1 0 2.1L10.5 21z"/><path d="M22 21H7"/></svg>
+        </button>
+        <div class="divider-vert"></div>
+        <button class="tool-btn danger" id="clearCanvasBtn" title="Clear Canvas">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+        </button>
+        <button class="tool-btn save" id="saveCanvasBtn" title="Save Strategy Image">
+          <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+        </button>
+      </div>
+      <!-- Row 2: Colors & stroke -->
+      <div class="tool-row" id="colorRow">
+        <div class="color-swatches" id="colorSwatches">
+          <div class="color-swatch active" data-color="#EF4444" style="background:#EF4444;"></div>
+          <div class="color-swatch" data-color="#22C55E" style="background:#22C55E;"></div>
+          <div class="color-swatch" data-color="#3B82F6" style="background:#3B82F6;"></div>
+          <div class="color-swatch" data-color="#EAB308" style="background:#EAB308;"></div>
+          <div class="color-swatch" data-color="#FFFFFF" style="background:#FFFFFF; border-color:#ccc;"></div>
+          <div class="color-swatch" data-color="#000000" style="background:#000000;"></div>
+        </div>
+        <div class="stroke-control">
+          <button id="strokeDown">−</button>
+          <span class="stroke-label" id="strokeLabel">4px</span>
+          <button id="strokeUp">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MODAL OVERLAY                                -->
+  <!-- ============================================ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content" id="modalContent">
+      <h3 id="modalTitle">Important Tips</h3>
+      <p id="modalBody">Tip content goes here.</p>
+      <button class="modal-close-btn" id="modalCloseBtn">Got it</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+  // ============================================================
+  //  XH-ESPORTS · FULL APPLICATION JAVASCRIPT
+  // ============================================================
+  (function() {
+    'use strict';
+
+    // ---------- GLOBAL STATE ----------
+    const state = {
+      currentTab: 'maps',
+      currentMap: 'Bermuda',
+      currentLocation: '',
+      canvasTool: 'pen',
+      canvasColor: '#EF4444',
+      canvasStroke: 4,
+      materialType: 'pdfs',
+      squadTab: 'chat',
+      drawing: false,
+      lastX: 0,
+      lastY: 0,
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      history: [],
+      historyIndex: -1,
+      overlays: { coins: true, vending: false, arsenal: false, launchpad: false, zipline: false }
+    };
+
+    // ---------- DOM REFERENCES ----------
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+
+    const appContainer = $('#appContainer');
+    const screenContainer = $('#screenContainer');
+    const bottomNav = $('#bottomNav');
+    const tabContents = $$('.tab-content');
+    const navItems = $$('.nav-item');
+
+    // Sub screens
+    const dropPointsScreen = $('#dropPointsScreen');
+    const dropPointsTitle = $('#dropPointsTitle');
+    const closeDropPoints = $('#closeDropPoints');
+    const locationSearchInput = $('#locationSearchInput');
+    const locationSearchBtn = $('#locationSearchBtn');
+    const locationList = $('#locationList');
+
+    // Drawing board
+    const drawingBoard = $('#drawingBoard');
+    const closeDrawingBoard = $('#closeDrawingBoard');
+    const drawingBoardTitle = $('#drawingBoardTitle');
+    const canvasWrapper = $('#canvasWrapper');
+    const canvas = $('#tacticalCanvas');
+    const ctx = canvas.getContext('2d');
+    const undoBtn = $('#undoBtn');
+    const redoBtn = $('#redoBtn');
+    const clearCanvasBtn = $('#clearCanvasBtn');
+    const saveCanvasBtn = $('#saveCanvasBtn');
+    const zoomInBtn = $('#zoomInBtn');
+    const zoomOutBtn = $('#zoomOutBtn');
+    const resetViewBtn = $('#resetViewBtn');
+    const strokeDown = $('#strokeDown');
+    const strokeUp = $('#strokeUp');
+    const strokeLabel = $('#strokeLabel');
+    const colorSwatches = $$('.color-swatch');
+    const toolBtns = $$('.tool-btn[data-tool]');
+
+    // Modal
+    const modalOverlay = $('#modalOverlay');
+    const modalTitle = $('#modalTitle');
+    const modalBody = $('#modalBody');
+    const modalCloseBtn = $('#modalCloseBtn');
+
+    // Toast
+    const toast = $('#toast');
+    let toastTimer = null;
+
+    // ---------- UTILITY: TOAST ----------
+    function showToast(msg) {
+      if (toastTimer) clearTimeout(toastTimer);
+      toast.textContent = msg;
+      toast.classList.add('show');
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // ---------- UTILITY: MODAL ----------
+    function openModal(title, body) {
+      modalTitle.textContent = title;
+      modalBody.textContent = body;
+      modalOverlay.classList.add('show');
+    }
+    function closeModal() {
+      modalOverlay.classList.remove('show');
+    }
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    // ============================================================
+    //  TAB NAVIGATION
+    // ============================================================
+    function switchTab(tabId) {
+      state.currentTab = tabId;
+      // Update nav items
+      navItems.forEach(item => {
+        item.classList.toggle('active', item.dataset.tab === tabId);
+      });
+      // Show corresponding tab content
+      tabContents.forEach(tab => {
+        const id = tab.id.replace('tab-', '');
+        tab.classList.toggle('hidden', id !== tabId);
+      });
+      // Reset scroll
+      screenContainer.scrollTop = 0;
+    }
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => switchTab(item.dataset.tab));
+    });
+
+    // ============================================================
+    //  MAPS TAB - DROP POINTS DATA
+    // ============================================================
+    const dropPointsData = {
+      Bermuda: ['Peak', 'Pochinok', 'Mill', 'Clock Tower', 'Mars Electric', 'Shipyard', 'Observatory', 'Bimasakti Strip'],
+      Solara: ['Refinery', 'Old Hampton', 'The Sub', 'Mammoth', 'Foundation', 'Shrines', 'Council Hall', 'The Maze'],
+      Kalahari: ['The Sub', 'Mammoth', 'The Maze', 'Foundation', 'Refinery', 'Old Hampton', 'Shrines', 'Council Hall'],
+      Nexterra: ['Nexus Core', 'Quantum Labs', 'Data Spire', 'Cyber Docks', 'Neon Plaza', 'Arc Gate', 'Plasma Fields', 'Synth Park'],
+      Purgatory: ['Ashen Keep', 'Blood Ridge', 'Shadow Fort', 'Ember Gate', 'Soul Bridge', 'Bone Yard', 'Crypt', 'Inferno Pit']
+    };
+
+    // Populate drop points list
+    function renderDropPoints(mapName) {
+      const locations = dropPointsData[mapName] || [];
+      dropPointsTitle.textContent = mapName + ' Drop Points & Drone View';
+      const searchTerm = locationSearchInput.value.toLowerCase().trim();
+      const filtered = locations.filter(loc => loc.toLowerCase().includes(searchTerm));
+
+      locationList.innerHTML = filtered.length ? filtered.map(loc => `
+        <div class="location-item">
+          <span class="location-name">${loc}</span>
+          <div class="location-actions">
+            <button class="drone-btn" data-location="${loc}" data-map="${mapName}">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              DRONE VIEW
+            </button>
+            <button class="more-btn" data-location="${loc}">⋮</button>
+          </div>
+        </div>
+      `).join('') : '<p style="text-align:center;color:#94a3b8;font-family:var(--font-ui);font-size:13px;padding:30px 0;">No locations found.</p>';
+
+      // Attach drone view handlers
+      $$('.drone-btn', locationList).forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const loc = btn.dataset.location;
+          const map = btn.dataset.map;
+          openDrawingBoard(map, loc);
+        });
+      });
+
+      // More button
+      $$('.more-btn', locationList).forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openModal('Location Info', btn.dataset.location + ' — tactical data available. Use Drone View for detailed strategy.');
+        });
+      });
+    }
+
+    // Open drop points screen
+    function openDropPoints(mapName) {
+      state.currentMap = mapName;
+      locationSearchInput.value = '';
+      renderDropPoints(mapName);
+      dropPointsScreen.classList.add('open');
+    }
+
+    // Close drop points
+    closeDropPoints.addEventListener('click', () => {
+      dropPointsScreen.classList.remove('open');
+    });
+
+    // Search
+    locationSearchInput.addEventListener('input', () => {
+      renderDropPoints(state.currentMap);
+    });
+    locationSearchBtn.addEventListener('click', () => {
+      renderDropPoints(state.currentMap);
+    });
+
+    // Bind map card buttons
+    $$('.full-map-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openDrawingBoard(btn.dataset.map, 'Full Map');
+      });
+    });
+    $$('.drop-points-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openDropPoints(btn.dataset.map);
+      });
+    });
+
+    // ============================================================
+    //  DRAWING BOARD
+    // ============================================================
+    let canvasW = 0, canvasH = 0;
+
+    function resizeCanvas() {
+      const rect = canvasWrapper.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      canvas.style.width = rect.width + 'px';
+      canvas.style.height = rect.height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvasW = rect.width;
+      canvasH = rect.height;
+      redrawCanvas();
+    }
+
+    // Store drawing actions for undo/redo
+    function saveHistory() {
+      // Simple approach: save image data
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      state.history = state.history.slice(0, state.historyIndex + 1);
+      state.history.push(data);
+      state.historyIndex = state.history.length - 1;
+      // Limit history
+      if (state.history.length > 30) {
+        state.history.shift();
+        state.historyIndex--;
+      }
+    }
+
+    function restoreHistory() {
+      if (state.historyIndex >= 0 && state.historyIndex < state.history.length) {
+        const data = state.history[state.historyIndex];
+        if (data) {
+          ctx.putImageData(data, 0, 0);
+        }
+      }
+    }
+
+    function redrawCanvas() {
+      // Clear with dark grid background
+      const dpr = window.devicePixelRatio || 1;
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, canvasW, canvasH);
+
+      // Background
+      ctx.fillStyle = '#2a2a3a';
+      ctx.fillRect(0, 0, canvasW, canvasH);
+
+      // Grid
+      ctx.strokeStyle = 'rgba(124,58,237,0.08)';
+      ctx.lineWidth = 0.5;
+      const gridSize = 40;
+      for (let x = 0; x < canvasW; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvasH);
+        ctx.stroke();
+      }
+      for (let y = 0; y < canvasH; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvasW, y);
+        ctx.stroke();
+      }
+
+      // Map name watermark
+      ctx.font = '700 18px Orbitron, sans-serif';
+      ctx.fillStyle = 'rgba(124,58,237,0.1)';
+      ctx.textAlign = 'center';
+      ctx.fillText(state.currentMap.toUpperCase(), canvasW / 2, canvasH / 2 - 20);
+
+      // Location name
+      if (state.currentLocation && state.currentLocation !== 'Full Map') {
+        ctx.font = '600 12px Rajdhani, sans-serif';
+        ctx.fillStyle = 'rgba(192,132,252,0.15)';
+        ctx.fillText(state.currentLocation, canvasW / 2, canvasH / 2 + 4);
+      }
+
+      // Draw overlays (toggles)
+      drawOverlays();
+
+      ctx.restore();
+    }
+
+    function drawOverlays() {
+      const cx = canvasW / 2;
+      const cy = canvasH / 2;
+      const dpr = window.devicePixelRatio || 1;
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (state.overlays.coins) {
+        // Draw coin icons
+        const coinPositions = [
+          { x: cx - 80, y: cy - 60 },
+          { x: cx + 40, y: cy + 50 },
+          { x: cx - 30, y: cy + 80 },
+          { x: cx + 90, y: cy - 40 }
+        ];
+        coinPositions.forEach(pos => {
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(234,179,8,0.8)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.font = '600 7px Inter, sans-serif';
+          ctx.fillStyle = '#12121A';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('$', pos.x, pos.y);
+        });
+      }
+
+      if (state.overlays.vending) {
+        const vendingPositions = [
+          { x: cx - 100, y: cy + 20 },
+          { x: cx + 70, y: cy - 70 }
+        ];
+        vendingPositions.forEach(pos => {
+          ctx.fillStyle = 'rgba(6,182,212,0.8)';
+          ctx.beginPath();
+          ctx.roundRect(pos.x - 6, pos.y - 8, 12, 16, 3);
+          ctx.fill();
+          ctx.font = '600 6px Inter, sans-serif';
+          ctx.fillStyle = '#12121A';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('V', pos.x, pos.y);
+        });
+      }
+
+      if (state.overlays.arsenal) {
+        const arsenalPositions = [
+          { x: cx + 60, y: cy + 90 },
+          { x: cx - 70, y: cy - 90 }
+        ];
+        arsenalPositions.forEach(pos => {
+          ctx.fillStyle = 'rgba(239,68,68,0.8)';
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = '600 7px Inter, sans-serif';
+          ctx.fillStyle = '#fff';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('A', pos.x, pos.y);
+        });
+      }
+
+      if (state.overlays.launchpad) {
+        const lpPositions = [
+          { x: cx - 40, y: cy - 130 },
+          { x: cx + 100, y: cy + 30 }
+        ];
+        lpPositions.forEach(pos => {
+          ctx.fillStyle = 'rgba(245,158,11,0.8)';
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = '600 6px Inter, sans-serif';
+          ctx.fillStyle = '#12121A';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('L', pos.x, pos.y);
+        });
+      }
+
+      if (state.overlays.zipline) {
+        // Draw dashed lines
+        const ziplinePositions = [
+          { x1: cx - 110, y1: cy - 100, x2: cx + 20, y2: cy + 40 },
+          { x1: cx + 50, y1: cy - 80, x2: cx - 60, y2: cy + 100 }
+        ];
+        ziplinePositions.forEach(line => {
+          ctx.beginPath();
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = 'rgba(6,182,212,0.6)';
+          ctx.lineWidth = 2;
+          ctx.moveTo(line.x1, line.y1);
+          ctx.lineTo(line.x2, line.y2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        });
+      }
+
+      ctx.restore();
+    }
+
+    // Open drawing board
+    function openDrawingBoard(mapName, locationName) {
+      state.currentMap = mapName;
+      state.currentLocation = locationName || 'Full Map';
+      drawingBoardTitle.textContent = locationName && locationName !== 'Full Map' 
+        ? locationName + ' — ' + mapName 
+        : mapName + ' Tactical';
+      drawingBoard.classList.add('open');
+      // Reset canvas after transition
+      setTimeout(() => {
+        resizeCanvas();
+        state.history = [];
+        state.historyIndex = -1;
+        saveHistory();
+      }, 300);
+    }
+
+    closeDrawingBoard.addEventListener('click', () => {
+      drawingBoard.classList.remove('open');
+    });
+
+    // Resize observer
+    const resizeObserver = new ResizeObserver(() => {
+      if (drawingBoard.classList.contains('open')) {
+        resizeCanvas();
+      }
+    });
+    resizeObserver.observe(canvasWrapper);
+
+    // ============================================================
+    //  CANVAS DRAWING LOGIC
+    // ============================================================
+    let currentPath = [];
+    let isDrawing = false;
+    let startX = 0, startY = 0;
+    let playerCounter = 0;
+    const playerColors = ['#EF4444', '#22C55E', '#3B82F6', '#EAB308'];
+
+    function getCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function startDrawing(e) {
+      e.preventDefault();
+      const coords = getCanvasCoords(e);
+      isDrawing = true;
+      state.drawing = true;
+      startX = coords.x;
+      startY = coords.y;
+      state.lastX = coords.x;
+      state.lastY = coords.y;
+
+      if (state.canvasTool === 'pen') {
+        ctx.beginPath();
+        ctx.moveTo(coords.x, coords.y);
+        ctx.strokeStyle = state.canvasColor;
+        ctx.lineWidth = state.canvasStroke;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+      } else if (state.canvasTool === 'player') {
+        // Place player marker
+        playerCounter = (playerCounter % 4) + 1;
+        const color = playerColors[playerCounter - 1];
+        ctx.beginPath();
+        ctx.arc(coords.x, coords.y, 14, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.font = '700 12px Rajdhani, sans-serif';
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('P' + playerCounter, coords.x, coords.y);
+        isDrawing = false;
+        saveHistory();
+      }
+    }
+
+    function draw(e) {
+      if (!isDrawing || !state.drawing) return;
+      e.preventDefault();
+      const coords = getCanvasCoords(e);
+
+      if (state.canvasTool === 'pen') {
+        ctx.lineTo(coords.x, coords.y);
+        ctx.stroke();
+      } else if (state.canvasTool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(coords.x, coords.y, state.canvasStroke * 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalCompositeOperation = 'source-over';
+      } else if (state.canvasTool === 'arrow' || state.canvasTool === 'circle' || state.canvasTool === 'rect') {
+        // Preview: restore last state then draw shape
+        if (state.history.length > 0) {
+          const lastData = state.history[state.historyIndex];
+          if (lastData) ctx.putImageData(lastData, 0, 0);
+        } else {
+          redrawCanvas();
+        }
+        drawShapePreview(startX, startY, coords.x, coords.y);
+      }
+      state.lastX = coords.x;
+      state.lastY = coords.y;
+    }
+
+    function drawShapePreview(x1, y1, x2, y2) {
+      ctx.save();
+      ctx.strokeStyle = state.canvasColor;
+      ctx.lineWidth = state.canvasStroke;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (state.canvasTool === 'arrow') {
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const headLen = 14;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fillStyle = state.canvasColor;
+        ctx.fill();
+      } else if (state.canvasTool === 'circle') {
+        const rx = Math.abs(x2 - x1) / 2;
+        const ry = Math.abs(y2 - y1) / 2;
+        const cx = (x1 + x2) / 2;
+        const cy = (y1 + y2) / 2;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (state.canvasTool === 'rect') {
+        ctx.beginPath();
+        ctx.rect(x1, y1, x2 - x1, y2 - y1);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function stopDrawing(e) {
+      if (!isDrawing) return;
+      isDrawing = false;
+      state.drawing = false;
+
+      if (state.canvasTool === 'pen' || state.canvasTool === 'eraser') {
+        saveHistory();
+      } else if (state.canvasTool === 'arrow' || state.canvasTool === 'circle' || state.canvasTool === 'rect') {
+        saveHistory();
+      }
+    }
+
+    // Attach canvas events
+    canvas.addEventListener('pointerdown', startDrawing);
+    canvas.addEventListener('pointermove', draw);
+    canvas.addEventListener('pointerup', stopDrawing);
+    canvas.addEventListener('pointerleave', stopDrawing);
+    canvas.addEventListener('pointercancel', stopDrawing);
+
+    // Also touch events for mobile
+    canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDrawing(e); }, { passive: false });
+    canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e); }, { passive: false });
+    canvas.addEventListener('touchend', stopDrawing);
+    canvas.addEventListener('touchcancel', stopDrawing);
+
+    // ============================================================
+    //  TOOL SELECTION
+    // ============================================================
+    toolBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        toolBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.canvasTool = btn.dataset.tool;
+      });
+    });
+
+    // Color swatches
+    colorSwatches.forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        colorSwatches.forEach(s => s.classList.remove('active'));
+        swatch.classList.add('active');
+        state.canvasColor = swatch.dataset.color;
+      });
+    });
+
+    // Stroke size
+    strokeDown.addEventListener('click', () => {
+      state.canvasStroke = Math.max(1, state.canvasStroke - 1);
+      strokeLabel.textContent = state.canvasStroke + 'px';
+    });
+    strokeUp.addEventListener('click', () => {
+      state.canvasStroke = Math.min(20, state.canvasStroke + 1);
+      strokeLabel.textContent = state.canvasStroke + 'px';
+    });
+
+    // Undo / Redo
+    undoBtn.addEventListener('click', () => {
+      if (state.historyIndex > 0) {
+        state.historyIndex--;
+        restoreHistory();
+      }
+    });
+    redoBtn.addEventListener('click', () => {
+      if (state.historyIndex < state.history.length - 1) {
+        state.historyIndex++;
+        restoreHistory();
+      }
+    });
+
+    // Clear canvas
+    clearCanvasBtn.addEventListener('click', () => {
+      redrawCanvas();
+      saveHistory();
+      showToast('Canvas cleared');
+    });
+
+    // Save canvas as image
+    saveCanvasBtn.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = `XH-ESPORTS_${state.currentMap}_${state.currentLocation || 'strategy'}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Strategy image saved');
+    });
+
+    // Zoom controls
+    zoomInBtn.addEventListener('click', () => {
+      state.zoom = Math.min(3, state.zoom + 0.2);
+      canvas.style.transform = `scale(${state.zoom})`;
+      canvas.style.transformOrigin = 'center center';
+    });
+    zoomOutBtn.addEventListener('click', () => {
+      state.zoom = Math.max(0.5, state.zoom - 0.2);
+      canvas.style.transform = `scale(${state.zoom})`;
+      canvas.style.transformOrigin = 'center center';
+    });
+    resetViewBtn.addEventListener('click', () => {
+      state.zoom = 1;
+      canvas.style.transform = 'scale(1)';
+      redrawCanvas();
+    });
+
+    // Overlay toggles
+    $$('.overlay-toggle').forEach(toggle => {
+      toggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        const overlay = toggle.dataset.overlay;
+        toggle.classList.toggle('active');
+        const checkbox = toggle.querySelector('input');
+        if (checkbox) checkbox.checked = toggle.classList.contains('active');
+        state.overlays[overlay] = toggle.classList.contains('active');
+        redrawCanvas();
+      });
+    });
+
+    // ============================================================
+    //  COACH TAB - AI TIP GENERATOR
+    // ============================================================
+    const tips = [
+      '⚡ Rotate early from Peak to Mars Electric. Use the high ground to spot enemies crossing the bridge.',
+      '🎯 In the final zone, use Chrono\'s shield to block enemy sniper lines. Push as a unit.',
+      '🛡️ Hold Observatory with two players. Use gloo walls to block the main entrance. One player watches Bimasakti.',
+      '🚀 Launch Pad at Refinery can give you a fast rotation to Council Hall. Use it to flank.',
+      '💡 When rushing a compound, send one player to the roof while others breach from the ground floor.',
+      '📡 Use Moco\'s Hacker\'s Eye to reveal enemy positions before committing to a push.',
+      '🏃 Kelly\'s Dash is perfect for escaping the zone after a failed push. Always keep it ready.',
+      '🔥 Stack with your squad before entering the final circle. Focus fire on one enemy at a time.',
+      '🧠 Watch the kill feed. If a team is wiping another, third-party them immediately.',
+      '💎 Save your ultimate abilities for the final 3 zones. Don\'t waste them early.'
+    ];
+
+    document.getElementById('generateTipBtn').addEventListener('click', () => {
+      const display = document.getElementById('aiTipDisplay');
+      const randomTip = tips[Math.floor(Math.random() * tips.length)];
+      display.textContent = randomTip;
+      display.classList.add('show');
+      showToast('New AI tactic generated');
+    });
+
+    // Tips buttons
+    $$('.tips-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openModal('Important Tips', btn.dataset.tip);
+      });
+    });
+
+    // ============================================================
+    //  MATERIALS TAB
+    // ============================================================
+    const materialsData = {
+      pdfs: [
+        { title: 'All Maps / Coins & Vending Machine Locations', meta: 'PDF · 12 pages · Updated 2026', icon: 'map' },
+        { title: 'Arsenal & Launch Pad Tactical Blueprints', meta: 'PDF · 8 pages · Updated 2026', icon: 'blueprint' },
+        { title: 'Competitive Callouts & All House Names Guide', meta: 'PDF · 24 pages · Updated 2026', icon: 'callout' },
+        { title: 'Zip Line & Fast Rotation Routes PDF', meta: 'PDF · 16 pages · Updated 2026', icon: 'zipline' }
+      ],
+      images: [
+        { title: 'Bermuda Full Map High-Res Overlay', meta: 'PNG · 4096×4096 · 2026', icon: 'map' },
+        { title: 'Kalahari Compound Layouts', meta: 'PNG · 2048×2048 · 2026', icon: 'map' },
+        { title: 'Solara Rotation Heatmap', meta: 'JPG · 1920×1080 · 2026', icon: 'heatmap' },
+        { title: 'Nexterra Callout Visual Guide', meta: 'PNG · 2048×2048 · 2026', icon: 'callout' }
+      ]
+    };
+
+    function renderMaterials(type) {
+      const list = document.getElementById('materialList');
+      const items = materialsData[type] || [];
+      list.innerHTML = items.map((item, idx) => `
+        <div class="material-item" data-idx="${idx}">
+          <div class="material-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div class="material-info">
+            <div class="material-title">${item.title}</div>
+            <div class="material-meta">${item.meta}</div>
+          </div>
+          <div class="material-actions">
+            <button class="material-action-btn like-btn" data-idx="${idx}">
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <button class="material-action-btn bookmark-btn" data-idx="${idx}">
+              <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      // Attach like/bookmark handlers
+      $$('.like-btn', list).forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          btn.classList.toggle('liked');
+          showToast(btn.classList.contains('liked') ? 'Added to favorites' : 'Removed from favorites');
+        });
+      });
+      $$('.bookmark-btn', list).forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          btn.classList.toggle('bookmarked');
+          showToast(btn.classList.contains('bookmarked') ? 'Bookmarked' : 'Bookmark removed');
+        });
+      });
+      $$('.material-item', list).forEach(item => {
+        item.addEventListener('click', () => {
+          const idx = item.dataset.idx;
+          const data = items[idx];
+          openModal('Preview', data.title + '\n\n' + data.meta + '\n\nThis is a simulated preview. Full content available in the actual app.');
+        });
+      });
+    }
+
+    // Segmented tabs
+    $$('.seg-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        $$('.seg-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        state.materialType = tab.dataset.matType;
+        renderMaterials(state.materialType);
+      });
+    });
+
+    // ============================================================
+    //  SQUAD HUB
+    // ============================================================
+    $$('.squad-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        $$('.squad-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        state.squadTab = tab.dataset.squadTab;
+        document.getElementById('squadChat').classList.toggle('hidden', state.squadTab !== 'chat');
+        document.getElementById('squadFinder').classList.toggle('hidden', state.squadTab !== 'finder');
+      });
+    });
+
+    // Send request buttons
+    $$('.send-request-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        showToast('Request sent to ' + btn.dataset.team);
+        btn.textContent = 'Request Sent';
+        btn.style.background = 'var(--green)';
+        btn.disabled = true;
+      });
+    });
+
+    // ============================================================
+    //  VIP PLANS
+    // ============================================================
+    $$('.plan-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const plan = btn.dataset.plan;
+        if (plan === 'standard') {
+          showToast('Redirecting to Standard Plan checkout...');
+        } else {
+          showToast('Redirecting to Pro Plan checkout...');
+        }
+      });
+    });
+
+    // ============================================================
+    //  INITIALIZATION
+    // ============================================================
+    function init() {
+      // Default tab
+      switchTab('maps');
+      // Render materials
+      renderMaterials('pdfs');
+      // Initial canvas size
+      setTimeout(resizeCanvas, 100);
+    }
+
+    init();
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+      if (drawingBoard.classList.contains('open')) {
+        resizeCanvas();
+      }
+    });
+
+    // ============================================================
+    //  EXTRA: ROUNDED RECT POLYFILL
+    // ============================================================
+    if (!CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+        if (w < 2 * r) r = w / 2;
+        if (h < 2 * r) r = h / 2;
+        this.beginPath();
+        this.moveTo(x + r, y);
+        this.arcTo(x + w, y, x + w, y + h, r);
+        this.arcTo(x + w, y + h, x, y + h, r);
+        this.arcTo(x, y + h, x, y, r);
+        this.arcTo(x, y, x + w, y, r);
+        this.closePath();
+        return this;
+      };
+    }
+
+  })();
+</script>
+</body>
+</html>
